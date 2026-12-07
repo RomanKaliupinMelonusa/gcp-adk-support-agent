@@ -1,0 +1,98 @@
+{
+  "name": "ADK + GCP",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "PYTHON_VERSION": "3.12",
+      "ADK_VERSION": ""
+    }
+  },
+
+  "features": {
+    // Build/run images (Cloud Run, `adk deploy`, Cloud Code) using the host's Docker engine.
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    // Infra as code for the agent's GCP footprint.
+    "ghcr.io/devcontainers/features/terraform:1": {
+      "version": "latest",
+      "tflint": "latest"
+    },
+    // `npx` for MCP servers used as ADK MCPToolsets.
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "mounts": [
+    // gcloud config + ADC, kept across rebuilds. Scoped per devcontainer so
+    // different client projects never share credentials.
+    "source=adk-gcloud-${devcontainerId},target=/home/vscode/.config/gcloud,type=volume",
+    // Shared uv download cache: makes `uv sync` fast after a rebuild.
+    "source=adk-uv-cache,target=/home/vscode/.cache/uv,type=volume"
+  ],
+
+  // Read from the host shell (launch VS Code with `code .` so they are picked up).
+  // An agent's .env file can still override these.
+  "remoteEnv": {
+    "GOOGLE_CLOUD_PROJECT": "${localEnv:GOOGLE_CLOUD_PROJECT}",
+    "GOOGLE_CLOUD_LOCATION": "${localEnv:GOOGLE_CLOUD_LOCATION:us-central1}",
+    "GOOGLE_GENAI_USE_VERTEXAI": "TRUE"
+  },
+
+  "forwardPorts": [8000, 8080],
+  "portsAttributes": {
+    "8000": { "label": "adk web / api_server", "onAutoForward": "notify" },
+    "8080": { "label": "Cloud Run (local)", "onAutoForward": "notify" }
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/post-start.sh",
+
+  "remoteUser": "vscode",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "googlecloudtools.cloudcode",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "charliermarsh.ruff",
+        "hashicorp.terraform",
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "github.vscode-github-actions",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "python.testing.pytestEnabled": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll": "explicit",
+            "source.organizeImports": "explicit"
+          }
+        },
+
+        "[terraform]": {
+          "editor.defaultFormatter": "hashicorp.terraform",
+          "editor.formatOnSave": true
+        },
+        "[terraform-vars]": {
+          "editor.defaultFormatter": "hashicorp.terraform",
+          "editor.formatOnSave": true
+        },
+
+        // gcloud, kubectl and skaffold are in the image: Cloud Code uses them
+        // from PATH instead of downloading its own copies.
+        "cloudcode.autoDependencies": "off"
+      }
+    }
+  }
+}
