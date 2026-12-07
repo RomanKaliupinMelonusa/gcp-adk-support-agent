@@ -20,6 +20,7 @@ echo "==> Toolchain"
 python --version
 uv --version
 adk --version 2>/dev/null || true
+agents-cli --version 2>/dev/null || true
 gcloud --version | head -n 1
 terraform version | head -n 1
 kubectl version --client 2>/dev/null | head -n 1

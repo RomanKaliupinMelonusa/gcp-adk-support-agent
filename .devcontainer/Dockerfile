@@ -7,6 +7,10 @@ FROM mcr.microsoft.com/devcontainers/python:1-${PYTHON_VERSION}-bookworm
 # ADK version is pinned in its pyproject.toml / uv.lock, not here.
 ARG ADK_VERSION=""
 
+# Pin for the global `agents-cli` (Google Agents CLI). Pinned so every rebuild
+# and every teammate gets the same version; bump deliberately.
+ARG AGENTS_CLI_VERSION="1.17.0"
+
 # uv / uvx: Python + dependency management (also runs `uvx agent-starter-pack`).
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
@@ -32,6 +36,12 @@ RUN rm -f /etc/apt/sources.list.d/yarn.list \
 # Inside a project, the venv's `adk` (pinned version) comes first on PATH.
 RUN UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin \
     uv tool install "google-adk${ADK_VERSION:+==${ADK_VERSION}}"
+
+# Global `agents-cli` (scaffold / eval / deploy / publish ADK agents).
+# Only the CLI lives in the image; its agent skills are installed per project
+# (`agents-cli setup --workspace`) and committed to the repo.
+RUN UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin \
+    uv tool install "google-agents-cli==${AGENTS_CLI_VERSION}"
 
 # Mount points for the named volumes. Creating them here owned by `vscode`
 # means a fresh volume inherits that ownership instead of coming up as root.
