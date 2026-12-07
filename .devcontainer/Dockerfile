@@ -39,7 +39,7 @@ RUN UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin \
 
 # Global `agents-cli` (scaffold / eval / deploy / publish ADK agents).
 # Only the CLI lives in the image; its agent skills are installed per project
-# (`agents-cli setup --workspace`) and committed to the repo.
+# (scripts/sync-agent-skills.sh) and committed to the repo.
 RUN UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin \
     uv tool install "google-agents-cli==${AGENTS_CLI_VERSION}"
 

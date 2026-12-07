@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "skills": {
+    "google-agents-cli-adk-code": {
+      "source": "/opt/uv-tools/google-agents-cli/lib/python3.12/site-packages/google/agents/cli/skills/data",
+      "sourceType": "local",
+      "computedHash": "fbc5179c7efda5fbcbf86783e58055a31980d154c001cb5834ef8d589da808ce"
+    },
+    "google-agents-cli-deploy": {
+      "source": "/opt/uv-tools/google-agents-cli/lib/python3.12/site-packages/google/agents/cli/skills/data",
+      "sourceType": "local",
+      "computedHash": "48d6d3a97364a84ee5d7e932d284067773a0d3c025c11ab8832407b0c6187f62"
+    },
+    "google-agents-cli-eval": {
+      "source": "/opt/uv-tools/google-agents-cli/lib/python3.12/site-packages/google/agents/cli/skills/data",
+      "sourceType": "local",
+      "computedHash": "576e245bfdba043f6818fe3c3471a868f30b8df93263affc512688f1b8a2b933"
+    },
+    "google-agents-cli-observability": {
+      "source": "/opt/uv-tools/google-agents-cli/lib/python3.12/site-packages/google/agents/cli/skills/data",
+      "sourceType": "local",
+      "computedHash": "57688fb55362685a5e444b5c7da3d6e8e09be67384e818a2afbefd3ecadf713f"
+    },
+    "google-agents-cli-publish": {
+      "source": "/opt/uv-tools/google-agents-cli/lib/python3.12/site-packages/google/agents/cli/skills/data",
+      "sourceType": "local",
+      "computedHash": "0cdc988031b149aef0b5f5cbff58f46c674b67a295e7f512a57861e03f27cfee"
+    },
+    "google-agents-cli-scaffold": {
+      "source": "/opt/uv-tools/google-agents-cli/lib/python3.12/site-packages/google/agents/cli/skills/data",
+      "sourceType": "local",
+      "computedHash": "940d4dd1de368af3f2291ec1c2e43ae13757c9cf0fcf38cfb159960b41a76ce3"
+    },
+    "google-agents-cli-workflow": {
+      "source": "/opt/uv-tools/google-agents-cli/lib/python3.12/site-packages/google/agents/cli/skills/data",
+      "sourceType": "local",
+      "computedHash": "65dd517f1e683d68913b23223a6648f600d5101cdb21bd3dc23db6b902533459"
+    }
+  }
+}
