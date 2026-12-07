@@ -15,4 +15,4 @@ A small monorepo: a Python ADK support agent, later a light frontend on Cloud Ru
 
 ## Start of every session
 
-This repo is a learning project. Read [docs/learning-plan.md](docs/learning-plan.md) first: it has the goal, how we work (the learner writes the Python/ADK code, Claude explains, reviews and does the plumbing), the decisions made, and the next step. Update its *Current state* and *Next step* sections when a step is done.
+This repo is a learning project. If [docs/learning-plan.md](docs/learning-plan.md) exists (local, gitignored), read it first: it has the goal, how we work (the learner writes the Python/ADK code, Claude explains, reviews and does the plumbing), the decisions made, and the next step. Update its *Current state* and *Next step* sections when a step is done.

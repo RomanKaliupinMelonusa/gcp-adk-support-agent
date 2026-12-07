@@ -22,3 +22,6 @@ __pycache__/
 
 # OS / editor
 .DS_Store
+
+# Personal learning notes (local only)
+docs/learning-plan.md
