@@ -12,7 +12,8 @@ ARG ADK_VERSION=""
 ARG AGENTS_CLI_VERSION="1.17.0"
 
 # uv / uvx: Python + dependency management (also runs `uvx agent-starter-pack`).
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+# Pinned; bump deliberately (and keep CI's setup-uv on the same version).
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /uvx /usr/local/bin/
 
 # Google Cloud CLI from Google's apt repo, plus the components Cloud Code and
 # GKE / Cloud Run deployments rely on.

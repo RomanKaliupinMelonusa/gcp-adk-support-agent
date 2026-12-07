@@ -5,15 +5,14 @@ set -euo pipefail
 # Safety net: volumes created by an older image may be root-owned.
 sudo chown -R "$(id -u):$(id -g)" "$HOME/.config/gcloud" "$HOME/.cache/uv"
 
-# Project dependencies (ADK included) come from the repo, not the image.
-if [[ -f pyproject.toml ]]; then
-  echo "==> uv sync"
-  uv sync
+# Project dependencies (ADK included) come from each app's lockfile, not the image.
+if [[ -f support-agent/pyproject.toml ]]; then
+  echo "==> support-agent: uv sync"
+  uv sync --directory support-agent --all-extras
 fi
-
-# Default gcloud project from the host env, if one was passed through.
-if [[ -n "${GOOGLE_CLOUD_PROJECT:-}" ]]; then
-  gcloud config set project "$GOOGLE_CLOUD_PROJECT" --quiet
+if [[ -f frontend/package-lock.json ]]; then
+  echo "==> frontend: npm ci"
+  npm ci --prefix frontend
 fi
 
 echo "==> Toolchain"
